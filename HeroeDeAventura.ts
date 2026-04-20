@@ -1,0 +1,35 @@
+
+class HeroeDeAventura {
+    nombre: string;
+    nivel: number;
+    estaVivo: boolean;
+    fechaCreacion: Date;
+    habilidades: string[];
+    estadisticas: string;
+
+    constructor(nombre: string, habilidades: string[]) {
+        this.nombre = nombre;
+        this.nivel = 1;
+        this.estaVivo = true;
+        this.fechaCreacion = new Date();
+        this.habilidades = habilidades;
+        this.estadisticas = "20";
+    }
+
+    recibirDanio(puntos: number): void {
+        puntos= 20-1;
+        if (puntos<=0){
+            this.estaVivo = false;
+
+        }
+    }
+
+    subirNivel(): void {
+        this.nivel = this.nivel + 1;
+        console.log("!" + this.nombre + "habido al nivel " + this.nivel + "!")
+    }
+
+    generarFicha(): string {
+        return "Heroe: " + this.nombre + "Nivel: " + this.nivel + "Estado: " + this.estaVivo;
+    }
+}
